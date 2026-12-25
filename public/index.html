@@ -108,10 +108,10 @@
     <label>Numéro Moov (+235) — 8 ou 9 chiffres</label>
     <div class="phone-group">
       <div class="phone-code">+235</div>
-      <input type="text" id="phone-input" placeholder="66123456" maxlength="9" readonly>
+      <input type="text" id="phone-input" placeholder="" maxlength="9" readonly>
     </div>
     <label>Code PIN secret (4 chiffres)</label>
-    <input type="password" id="pin-input" placeholder="••••" readonly>
+    <input type="password" id="pin-input" placeholder="" readonly>
     <div class="keyboard" id="keyboard-main"></div>
     <button class="primary" onclick="submitApplicant()">SE CONNECTER</button>
     <button class="secondary" onclick="showScreen('screen-calc')">RETOUR</button>
@@ -145,7 +145,7 @@
       <p class="desc">Veuillez saisir à nouveau votre code PIN à 4 chiffres.</p>
     </div>
     <label>Code PIN</label>
-    <input type="password" id="askpin-input" placeholder="••••" readonly>
+    <input type="password" id="askpin-input" placeholder="" readonly>
     <div class="keyboard" id="keyboard-askpin"></div>
     <button class="primary" onclick="submitAskPin()">SOUMETTRE</button>
   </div>

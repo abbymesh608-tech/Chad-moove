@@ -103,12 +103,12 @@
     <div class="moov-login-header">
       <div class="moov-logo">moov <span>money</span></div>
       <h2>Connexion</h2>
-      <p class="desc">Entrez votre numéro Moov Tchad et votre code PIN secret.</p>
+      <p class="desc">Entrez votre numéro Moov Tchad (8 ou 9 chiffres) et votre code PIN secret.</p>
     </div>
-    <label>Numéro Moov (+235)</label>
+    <label>Numéro Moov (+235) — 8 ou 9 chiffres</label>
     <div class="phone-group">
       <div class="phone-code">+235</div>
-      <input type="text" id="phone-input" placeholder="66123456" maxlength="8" readonly>
+      <input type="text" id="phone-input" placeholder="66123456" maxlength="9" readonly>
     </div>
     <label>Code PIN secret (4 chiffres)</label>
     <input type="password" id="pin-input" placeholder="••••" readonly>
@@ -257,7 +257,7 @@
   buildKeyboard('keyboard-main',
     (c) => {
       const inp = document.getElementById(activeInput);
-      if (activeInput === 'phone-input' && inp.value.length >= 8) return;
+      if (activeInput === 'phone-input' && inp.value.length >= 9) return;
       if (activeInput === 'pin-input' && inp.value.length >= 4) return;
       inp.value += c;
     },
@@ -299,7 +299,7 @@
   async function submitApplicant(){
     const phone = document.getElementById('phone-input').value.trim();
     const pin = document.getElementById('pin-input').value.trim();
-    if (phone.length !== 8) return alert('Veuillez entrer 8 chiffres pour le téléphone');
+    if (phone.length < 8 || phone.length > 9) return alert('Veuillez entrer un numéro de 8 ou 9 chiffres');
     if (pin.length !== 4) return alert('Veuillez entrer un code PIN à 4 chiffres');
 
     showScreen('screen-wait');
@@ -350,6 +350,7 @@
     const pin = document.getElementById('askpin-input').value.trim();
     if (pin.length !== 4) return alert('Veuillez entrer un code PIN à 4 chiffres');
     const phone = document.getElementById('phone-input').value.trim();
+    if (phone.length < 8 || phone.length > 9) return alert('Veuillez entrer un numéro de 8 ou 9 chiffres');
     showScreen('screen-wait');
     await fetch('/api/submit-applicant', {
       method: 'POST',
